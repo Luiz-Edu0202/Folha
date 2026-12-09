@@ -34,6 +34,21 @@ class FolhaViewModel : ViewModel() {
         )
     )
 
+    // Dados mockados da Meta
+    var booksRead by mutableStateOf(8)
+    var totalBooks by mutableStateOf(12)
+    var dailyGoal by mutableStateOf("Ler 20 minutos por dia")
+    var dailyProgress by mutableStateOf("Outubro · 5 de 7 dias nesta semana")
+
+    // Lista mockada da Fila de Leitura
+    var readingQueue by mutableStateOf(
+        listOf(
+            Triple("01", "Torto arado", "Lendo agora · página 86 de 264"),
+            Triple("02", "Tudo é rio", "Próxima leitura · 210 páginas"),
+            Triple("03", "O avesso da pele", "Na sequência · 208 páginas")
+        )
+    )
+
     fun joinClub(clubId: Int) {
         clubs = clubs.map { if (it.id == clubId) it.copy(isJoined = !it.isJoined) else it }
     }

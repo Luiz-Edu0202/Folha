@@ -21,7 +21,7 @@ fun FolhaNavHost(
     ) {
         composable<TrendingRoute> { TrendingScreen(viewModel) }
         composable<SearchRoute> { SearchScreen(viewModel) }
-        composable<GoalsRoute> { GoalsScreen() }
+        composable<GoalsRoute> { GoalsScreen(viewModel) }
         composable<ClubsRoute> { ClubsScreen(viewModel) }
         composable<AuthRoute> { AuthScreen() }
     }
