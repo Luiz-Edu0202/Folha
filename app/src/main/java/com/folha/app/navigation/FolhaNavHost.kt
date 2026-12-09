@@ -16,12 +16,11 @@ fun FolhaNavHost(
 ) {
     NavHost(
         navController = navController,
-        startDestination = ReadingRoute,
+        startDestination = TrendingRoute,
         modifier = modifier
     ) {
-        composable<ReadingRoute> { ReadingScreen() }
         composable<TrendingRoute> { TrendingScreen(viewModel) }
-        composable<SearchRoute> { SearchScreen() }
+        composable<SearchRoute> { SearchScreen(viewModel) }
         composable<GoalsRoute> { GoalsScreen() }
         composable<ClubsRoute> { ClubsScreen(viewModel) }
         composable<AuthRoute> { AuthScreen() }

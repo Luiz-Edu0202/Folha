@@ -1,13 +1,22 @@
 package com.folha.app.viewmodel
 
+import com.folha.app.BuildConfig
+import android.util.Log
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModel
+import com.folha.app.api.RetrofitClient
 import com.folha.app.model.Book
+import com.folha.app.model.BookItem
 import com.folha.app.model.Club
+import com.folha.app.model.GoogleBooksResponse
 import com.folha.app.ui.theme.*
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
+
 
 class FolhaViewModel : ViewModel() {
     var books by mutableStateOf(
@@ -27,5 +36,31 @@ class FolhaViewModel : ViewModel() {
 
     fun joinClub(clubId: Int) {
         clubs = clubs.map { if (it.id == clubId) it.copy(isJoined = !it.isJoined) else it }
+    }
+    // Novas variáveis para a Busca
+    var searchQuery by mutableStateOf("")
+    var searchResults by mutableStateOf<List<BookItem>>(emptyList())
+    var isSearching by mutableStateOf(false)
+
+    fun searchBooks(query: String) {
+        if (query.isBlank()) return
+        isSearching = true
+        searchQuery = query
+
+        RetrofitClient.api.searchBooks(query, BuildConfig.GOOGLE_BOOKS_API_KEY).enqueue(object : Callback<GoogleBooksResponse> {
+            override fun onResponse(
+                call: Call<GoogleBooksResponse>,
+                response: Response<GoogleBooksResponse>
+            ) {
+                isSearching = false
+                searchResults = response.body()?.items ?: emptyList()
+            }
+
+            override fun onFailure(call: Call<com.folha.app.model.GoogleBooksResponse>, t: Throwable) {
+                isSearching = false
+                searchResults = emptyList()
+                Log.e("API_ERROR", t.message.toString())
+            }
+        })
     }
 }

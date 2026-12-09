@@ -33,7 +33,6 @@ class MainActivity : ComponentActivity() {
                 val currentDestination = navBackStackEntry?.destination
 
                 val navItems = listOf(
-                    NavItem("Leitura", Icons.Default.MenuBook, ReadingRoute),
                     NavItem("Trending", Icons.Default.LocalFireDepartment, TrendingRoute),
                     NavItem("Pesquisa", Icons.Default.Search, SearchRoute),
                     NavItem("Metas", Icons.Default.Flag, GoalsRoute),
